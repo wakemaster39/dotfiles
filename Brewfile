@@ -7,6 +7,7 @@ cask 'quicklook-csv'
 cask 'iterm2'
 cask 'amethyst'
 cask 'dotnet-sdk'
+cask 'dotnet-sdk@10'
 cask 'visual-studio-code'
 
 # Packages
