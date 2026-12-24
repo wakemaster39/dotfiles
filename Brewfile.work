@@ -1,7 +1,7 @@
 # Work-only packages. macos.zsh installs these when ~/.work-machine exists or DOTFILES_WORK=1.
 cask_args appdir: '/Applications'
 
-cask 'docker'
+cask 'docker-desktop'
 
 brew 'awscli'
 brew 'awscurl'
