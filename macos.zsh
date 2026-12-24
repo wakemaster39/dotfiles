@@ -31,6 +31,12 @@ fi
 echo "Install Packages from ${BREWFILE}..."
 brew bundle --file="$BREWFILE"
 
+# Work-only packages: opt in with `touch ~/.work-machine` (or DOTFILES_WORK=1)
+if [ -f "$HOME/.work-machine" ] || [ -n "$DOTFILES_WORK" ]; then
+  echo "Install work packages from ${DOTFILES}/Brewfile.work..."
+  brew bundle --file="${DOTFILES}/Brewfile.work"
+fi
+
 # Set Newer Bash as Default Shell
 CURRENTSHELL=$(dscl . -read /Users/"$USER" UserShell | awk '{print $2}')
 if [[ "$CURRENTSHELL" != "/opt/homebrew/bin/zsh" ]]; then

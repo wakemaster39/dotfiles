@@ -1,0 +1,10 @@
+# Work-only packages. macos.zsh installs these when ~/.work-machine exists or DOTFILES_WORK=1.
+cask_args appdir: '/Applications'
+
+cask 'docker'
+
+brew 'awscli'
+brew 'awscurl'
+brew 'gcx'
+brew 'snowflake-cli'
+brew 'uv'
