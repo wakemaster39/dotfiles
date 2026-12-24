@@ -1,11 +1,14 @@
 cask_args appdir: '/Applications'
 
+tap 'codefresh-io/cli'
+
 # Cask
 cask 'qlmarkdown'
 cask 'quicklook-json'
 cask 'quicklook-csv'
 cask 'iterm2'
 cask 'amethyst'
+cask 'docker'
 cask 'dotnet-sdk'
 cask 'visual-studio-code'
 
@@ -41,3 +44,14 @@ brew 'tmux'
 brew 'tree'
 brew 'wget'
 brew 'zsh'
+
+# Work tooling (Ariadne workflows: AWS, Snowflake, Grafana, Codefresh, secret scanning)
+brew 'awscli'
+brew 'awscurl'
+brew 'codefresh-io/cli/codefresh'
+brew 'gcx'
+brew 'git-lfs'
+brew 'gitleaks'
+brew 'snowflake-cli'
+brew 'uv'
+brew 'yq'

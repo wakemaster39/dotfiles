@@ -1,0 +1,10 @@
+# .NET global tools installed by macos.zsh (one package id per line; '#' starts a comment).
+csharpier
+dotnet-dump
+dotnet-ef
+dotnet-outdated-tool
+dotnet-search
+dotnet-stryker
+dotnet-symbol
+ilspycmd
+tmds.dbus.tool

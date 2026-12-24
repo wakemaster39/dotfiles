@@ -108,6 +108,14 @@ if [ -n "$NVM_PREFIX" ] && [ -s "$NVM_PREFIX/nvm.sh" ]; then
     fi
 fi
 
+# .NET global tools (see dotnet-tools.txt); skips any already installed.
+if command -v dotnet >/dev/null && [ -f "$DOTFILES/dotnet-tools.txt" ]; then
+    installed="$(dotnet tool list -g | tail -n +3 | awk '{print $1}')"
+    grep -v '^\s*#' "$DOTFILES/dotnet-tools.txt" | while read -r tool; do
+        [ -z "$tool" ] && continue
+        echo "$installed" | grep -qx "$tool" || dotnet tool install -g "$tool"
+    done
+fi
 
 # Setup dotfiles notification cron jobs (idempotent — skips if already present)
 CRON_LOCAL="0 12 * * * $HOME/.local/bin/dotfiles-check-local"
