@@ -92,6 +92,23 @@ fi
 
 STOW_FOLDERS=$STOW_FOLDERS DOTFILES=$DOTFILES $DOTFILES/install
 
+# nvm: brew installs the script but not $NVM_DIR or any Node version.
+# Symlink nvm.sh into ~/.nvm (where .zsh_profile looks) and install the LTS.
+NVM_PREFIX="$(brew --prefix nvm 2>/dev/null)"
+if [ -n "$NVM_PREFIX" ] && [ -s "$NVM_PREFIX/nvm.sh" ]; then
+    mkdir -p "$HOME/.nvm"
+    ln -sfn "$NVM_PREFIX/nvm.sh" "$HOME/.nvm/nvm.sh"
+    ln -sfn "$NVM_PREFIX/nvm-exec" "$HOME/.nvm/nvm-exec"
+    export NVM_DIR="$HOME/.nvm"
+    . "$NVM_DIR/nvm.sh"
+    if ! nvm which default >/dev/null 2>&1; then
+        nvm install --lts
+        nvm alias default 'lts/*'
+        echo "Installed Node LTS ($(node --version)) with npm $(npm --version)"
+    fi
+fi
+
+
 # Setup dotfiles notification cron jobs (idempotent — skips if already present)
 CRON_LOCAL="0 12 * * * $HOME/.local/bin/dotfiles-check-local"
 CRON_REMOTE="0 12 * * 1 $HOME/.local/bin/dotfiles-check-remote"

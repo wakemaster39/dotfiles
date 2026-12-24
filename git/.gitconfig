@@ -22,8 +22,6 @@
 	graph = log --graph --date-order --all --pretty=format:'%h %Cred%d %Cgreen%ad %Cblue%cn %Creset%s' --date=short
 [help]
 	autocorrect = 0
-[include]
-	path = ~/.gitconfig.local
 [pack]
 	threads = 0
 [apply]
@@ -50,3 +48,7 @@
 [user]
 	name = Cameron Hurst 
 	email = wakemaster39@gmail.com
+
+# Loaded last so machine-local settings (e.g. work identity) override the above.
+[include]
+	path = ~/.gitconfig.local

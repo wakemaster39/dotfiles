@@ -1,0 +1,19 @@
+# Replaces stow's built-in ignore list for this package.
+# The default list ignores \.gitignore, which silently skipped the global
+# gitignore this package is meant to install. Keep VCS metadata ignored,
+# but let .gitignore through.
+RCS
+.+,v
+CVS
+\.\#.+
+\.cvsignore
+\.svn
+_darcs
+\.hg
+\.git
+\.gitmodules
+.+~
+\#.*\#
+^/README.*
+^/LICENSE.*
+^/COPYING
